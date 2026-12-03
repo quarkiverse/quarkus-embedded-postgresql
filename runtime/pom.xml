@@ -31,6 +31,31 @@
       <groupId>io.zonky.test</groupId>
       <artifactId>embedded-postgres</artifactId>
     </dependency>
+    <!--
+      Declare every platform binary explicitly. The binaries BOM imported above only applies to this build;
+      Maven does not apply it to consumers, so any binary left to come transitively from embedded-postgres
+      would resolve to that library's default (PostgreSQL 14), which Quarkus 4 Hibernate ORM rejects.
+    -->
+    <dependency>
+      <groupId>io.zonky.test.postgres</groupId>
+      <artifactId>embedded-postgres-binaries-windows-amd64</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.zonky.test.postgres</groupId>
+      <artifactId>embedded-postgres-binaries-darwin-amd64</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.zonky.test.postgres</groupId>
+      <artifactId>embedded-postgres-binaries-linux-amd64</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.zonky.test.postgres</groupId>
+      <artifactId>embedded-postgres-binaries-linux-amd64-alpine</artifactId>
+      <scope>runtime</scope>
+    </dependency>
     <dependency>
       <groupId>io.zonky.test.postgres</groupId>
       <artifactId>embedded-postgres-binaries-linux-arm64v8</artifactId>
